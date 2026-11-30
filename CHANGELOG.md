@@ -1,7 +1,40 @@
 ## Unreleased
+- Bump lpdc-publish to [v0.22.1] (https://github.com/lblod/lpdc-publish-service/releases/tag/v0.22.1) [LPDC-1782]
+- bump file-service to [v0.3.5.3](https://github.com/mu-semtech/file-service/releases/tag/v3.5.3)
+
+### Management
+- Bump to [v0.58.0](https://github.com/lblod/lpdc-management-service/releases/tag/v0.58.0) [LPDC-1741]
+- Bump to [v0.58.1](https://github.com/lblod/lpdc-management-service/releases/tag/v0.58.1) [LPDC-1838]
+
+#### Deploy notes
+```
+drc pull lpdc-management lpdc-publish file && drc up -d lpdc-management lpdc-publish file
+```
+
+### Decisions and HH rewrite
 - Add decisions (besluit) to the data model and API [LPDC-1819]
   - Import bestuursorganen from the OP consumer and backfill them with a migration
   - Expose the bestuurseenheid -> orgaan -> orgaan in tijd -> zitting -> besluit chain
+
+## v0.39.5 (2026-11-24) 
+### Management
+- Bump to [v0.57.4](https://github.com/lblod/lpdc-management-service/releases/tag/v0.57.4) [LPDC-1838]
+
+### Deploy notes
+The frontend is currently rolled back to 0.34.3 on the server. During deployment, restore it to the intended version (0.36.1).
+```bash
+drc pull lpdc lpdc-management && drc up -d lpdc lpdc-management
+```
+
+## v0.39.4 (2026-11-18)
+- Fix for prefix query [LPDC-1784]
+
+#### Deploy notes
+```
+drc restart migrations && drc logs -ft --tail=200 migrations
+```
+
+## v0.39.3 (2026-11-18)
 - Update frontend:
   - [v0.36.1](https://github.com/lblod/frontend-lpdc/blob/0285bedb7af6cde5579b1e9ed4e20b36b44674f2/CHANGELOG.md#v0361-2026-11-04) [LDPC-1311]
   - [v0.36.0](https://github.com/lblod/frontend-lpdc/blob/64095bb4b5d89891741fd10ff3ea9f210a762435/CHANGELOG.md#v0360-2026-11-02) [LDPC-1311] [LPDC-1731] [LPDC-1783]
@@ -10,9 +43,9 @@
 - migration to lowercase the existing url protocols [LPDC-1784]
 - migration to insert missing executing/competent levels for instances in ontwerp [LPDC-1787]
 - Bump notification service [1.1.1](https://github.com/lblod/lpdc-email-notification-service/releases/tag/v1.1.1) [LPDC-1722]
+- Bump virtuoso [LPDC-1807]
 
 ### Management
-- Bump to [v0.58.0](https://github.com/lblod/lpdc-management-service/releases/tag/v0.58.0) [LPDC-1741]
 - Bump to [v0.57.2](https://github.com/lblod/lpdc-management-service/releases/tag/v0.57.2) [LPDC-1779]
 - Bump to [v0.57.3](https://github.com/lblod/lpdc-management-service/releases/tag/v0.57.3) [LPDC-1784]
 
@@ -21,6 +54,9 @@
 drc restart migrations && drc logs -ft --tail=200 migrations
 drc pull lpdc lpdc-management lpdc-email-notification-service && drc up -d lpdc lpdc-management lpdc-email-notification-service
 ```
+
+##### Virtuoso bump
+To bump virtuoso to 1.4.0, follow the following [instructions](https://github.com/redpencilio/docker-virtuoso/tree/v1.4.0#upgrading). Prior to step 3, make a new folder called toLoad under data/db/ with `mkdir -p data/db/toLoad`.
 
 ## v0.39.2 (2026-10-02)
 - LPDC Complete Report - Fix to keep running [LPDC-1712]
