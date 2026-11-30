@@ -8,6 +8,7 @@
 ### Management
 - Bump to [v0.58.0](https://github.com/lblod/lpdc-management-service/releases/tag/v0.58.0) [LPDC-1741]
 - Bump to [v0.58.1](https://github.com/lblod/lpdc-management-service/releases/tag/v0.58.1) [LPDC-1838]
+- Bump to [v0.59.0](https://github.com/lblod/lpdc-management-service/releases/tag/v0.59.0) [LPDC-1797]
 
 #### Deploy notes
 ```
