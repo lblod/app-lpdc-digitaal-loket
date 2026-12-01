@@ -1,11 +1,18 @@
-PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+PREFIX org: <http://www.w3.org/ns/org#>
 
 CONSTRUCT {
-  ?s skos:prefLabel ?labelString .
+  ?bestuursorgaan skos:prefLabel ?bestuursorgaanLabel.
 } WHERE {
-  ?s a besluit:Bestuursorgaan ;
-    skos:prefLabel ?label .
+  ?bestuursorgaan
+    besluit:bestuurt ?bestuurseenheid;
+    org:classification ?classificatie.
 
-  BIND(STR(?label) AS ?labelString)
+  ?classificatie
+    skos:prefLabel ?classificatieLabel.
+  ?bestuurseenheid
+    skos:prefLabel ?bestuurseenheidLabel.
+
+  BIND(CONCAT(str(?classificatieLabel), " ", str(?bestuurseenheidLabel)) as ?bestuursorgaanLabel)
 }
