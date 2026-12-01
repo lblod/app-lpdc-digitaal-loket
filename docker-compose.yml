@@ -37,6 +37,9 @@ services:
     image: semtech/mu-dispatcher:2.1.0-beta.2
     volumes:
       - ./config/dispatcher:/config
+    networks:
+      - default
+      - check-url
     labels:
       - "logging=true"
     restart: always
@@ -64,6 +67,9 @@ services:
     environment:
       MU_SPARQL_ENDPOINT: "http://virtuoso:8890/sparql"
       LISP_DYNAMIC_SPACE_SIZE: 4096 # 1GB by default, increase to 8GB on systems with a lot of data
+    networks:
+      - default
+      - check-url
     volumes:
       - ./config/authorization:/config
       - ./data/authorization:/data
@@ -512,9 +518,11 @@ services:
     logging: *default-logging
 
   check-url:
-    image: lblod/check-url-service:feature-security-checks
+    image: lblod/check-url-service:0.2.0
     environment:
       VALIDATE_URL_ALLOW_HTTP: "true"
+    networks:
+      - check-url
     labels:
       - "logging=true"
     restart: always
@@ -534,3 +542,6 @@ services:
       - "logging=true"
     restart: always
     logging: *default-logging
+
+networks:
+  check-url: {}
