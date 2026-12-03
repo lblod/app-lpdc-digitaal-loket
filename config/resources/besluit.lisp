@@ -93,15 +93,19 @@
                 (:alternate-link :string-set ,(s-prefix "prov:wasDerivedFrom")))
   :has-one `((agenda-item-handling :via ,(s-prefix "prov:generated")
                                    :inverse t
-                                   :as "generated-by"))
+                                   :as "generated-by")
+             (governing-body :via ,(s-prefix "eli:passed_by")
+                             :as "passed-by"))
   :has-many `((article :via ,(s-prefix "eli:has_part")
-                       :as "articles"))
+                       :as "articles")
+              (concept :via ,(s-prefix "rdf:type")
+                        :as "types"))
   :resource-base (s-url "http://data.lblod.info/id/besluiten/")
   :features '(include-uri)
   :on-path "resolutions")
 
 ;; TODO: Look into notulen
-(define-resource session () 
+(define-resource session ()
   :class (s-prefix "besluit:Zitting")
   :properties `((:planned-start :datetime ,(s-prefix "besluit:geplandeStart"))
                 (:started-at :datetime ,(s-prefix "prov:startedAtTime"))
@@ -124,4 +128,4 @@
                       )
   :resource-base (s-url "http://data.lblod.info/id/zittingen/")
   :features '(include-uri)
-  :on-path "zittingen")
+  :on-path "sessions")

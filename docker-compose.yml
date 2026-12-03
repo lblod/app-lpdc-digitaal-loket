@@ -27,7 +27,7 @@ services:
     logging: *default-logging
 
   identifier:
-    image: semtech/mu-identifier:1.10.0
+    image: semtech/mu-identifier:feature-version-upgrades-and-logging
     labels:
       - "logging=true"
     restart: always
@@ -529,7 +529,7 @@ services:
     logging: *default-logging
 
   hh-rewrite:
-    image: semanticai/hh-rewrite-service:feature-guideline-to-config
+    image: semanticai/hh-rewrite-service:feature-add-task-flow
     environment:
       ALLOW_MU_AUTH_SUDO: "false"
       MU_SPARQL_ENDPOINT: http://database:8890/sparql
