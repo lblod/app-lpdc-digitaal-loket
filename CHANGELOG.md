@@ -17,6 +17,29 @@ drc pull lpdc-management lpdc-publish file && drc up -d lpdc lpdc-management lpd
 drc restart resource
 ```
 
+### Decisions and HH rewrite
+- Add decisions (besluit) to the data model and API [LPDC-1819]
+  - Import bestuursorganen from the OP consumer and backfill them with a migration
+  - Expose the bestuurseenheid -> orgaan -> orgaan in tijd -> zitting -> besluit chain
+
+#### Deploy notes
+
+note: configure the hh-rewrite mistral API keys in docker-compose.override.yml
+```
+  hh-rewrite:
+    environment:
+      CONFIG_PATH: "/config/config.json"
+      LLM__BASE_URL: "https://api.mistral.ai/v1"
+      LLM__API_KEY: "snip"
+      LLM__MODEL_NAME: "deepseek-v4-1-flash-1017"
+```
+
+```
+drc restart migrations && drc logs -ft --tail=200 migrations
+drc restart resource cache op-public-consumer deltanotifier
+drc pull identifier lpdc dashboard download-url lpdc-document-to-html-service check-url hh-rewrite && drc up -d identifier lpdc dashboard download-url lpdc-document-to-html-service check-url hh-rewrite dispatcher database
+```
+
 ## v0.39.5 (2026-11-24) 
 ### Management
 - Bump to [v0.57.4](https://github.com/lblod/lpdc-management-service/releases/tag/v0.57.4) [LPDC-1838]

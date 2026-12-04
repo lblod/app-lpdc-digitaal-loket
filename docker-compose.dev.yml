@@ -50,6 +50,9 @@ services:
   update-bestuurseenheid-mock-login:
     restart: "no"
 
+  check-url:
+    restart: "no"
+
   ################################################################################
   # Report generation and dashboard specific services
   ################################################################################
@@ -61,6 +64,9 @@ services:
     restart: "no"
 
   file:
+    restart: "no"
+
+  download-url:
     restart: "no"
 
   db-cleanup:
@@ -93,6 +99,9 @@ services:
   lpdc-email-notification-service:
     restart: "no"
 
+  lpdc-document-to-html-service:
+    restart: "no"
+
   ################################################################################
   # Consumers
   ################################################################################
@@ -112,3 +121,24 @@ services:
       WELL_KNOWN_SERVICE: "test"
       FROM_NAME: "Your Name"
     restart: "no"
+
+  ollama:
+    image: ollama/ollama:0.40.14
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"
+      OLLAMA_LOAD_TIMEOUT: "10m"
+    volumes:
+      - ollama-models:/root/.ollama/models
+    entrypoint:
+      - /bin/sh
+      - -c
+      - ollama serve & pid=$$! && sleep 5 && ollama pull gemma4:e4b-it-qat && wait $$pid
+    restart: "no"
+
+  hh-rewrite:
+    environment:
+      CONFIG_PATH: /config/config-ollama.json
+    restart: "no"
+
+volumes:
+  ollama-models:
