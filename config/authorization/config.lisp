@@ -142,6 +142,7 @@
   ("task:Task" -> _)
   ("cogs:Job" -> _)
   ("lpdc:SourceDocument" -> _)
+  ("besluit:Besluit" -> "lpdc:sourceDocumentInstance")
   ("lpdc:FieldGeneration" -> _)
   ("ext:AICall" -> _)
   ("prov:Activity" -> _)

@@ -2,13 +2,20 @@
 
 (define-resource source-document ()
   :class (s-prefix "lpdc:SourceDocument")
-  :properties `((:title          :string ,(s-prefix "dct:title"))
+  :properties `((:title          :string ,(s-prefix "eli:title"))
                 (:extracted-html :html   ,(s-prefix "lpdc:extractedHtml")))
   :has-one `((file
               :via ,(s-prefix "dct:source")
-              :as "file"))
+              :as "file")
+             (agenda-item-handling :via ,(s-prefix "prov:generated")
+                                   :inverse t
+                                   :as "generated-by")
+             (governing-body :via ,(s-prefix "eli:passed_by")
+                             :as "passed-by"))
   :has-many `((public-service :via ,(s-prefix "lpdc:sourceDocumentInstance")
-                              :as "instances"))
+                              :as "instances")
+              (concept :via ,(s-prefix "rdf:type")
+                       :as "types"))
   :resource-base (s-url "http://data.lblod.info/id/source-documents/")
   :features '(include-uri)
   :on-path "source-documents")
