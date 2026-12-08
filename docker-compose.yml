@@ -511,7 +511,7 @@ services:
     logging: *default-logging
 
   lpdc-document-to-html-service:
-    image: lblod/lpdc-document-to-html-service:feature-email-to-html-service
+    image: lblod/lpdc-document-to-html-service:feature-add-doc-formats
     volumes:
       - ./data/files:/share
     restart: always
