@@ -1,6 +1,24 @@
 import { generateReportFromData } from '../helpers.js';
 import { querySudo as query } from '@lblod/mu-auth-sudo';
 
+const SPARQL_PREFIXES = `
+  PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
+  PREFIX adms: <http://www.w3.org/ns/adms#>
+  PREFIX dct: <http://purl.org/dc/terms/>
+  PREFIX pav: <http://purl.org/pav/>
+  PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+  PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+  PREFIX schema: <http://schema.org/>
+  PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
+  PREFIX shacl: <http://www.w3.org/ns/shacl#>
+  PREFIX belgif: <http://vocab.belgif.be/ns/publicservice#>
+  PREFIX m8g: <http://data.europa.eu/m8g/>
+  PREFIX cpsv: <http://purl.org/vocab/cpsv#>
+  PREFIX adres: <https://data.vlaanderen.be/ns/adres#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+`;
+
 export default {
   cronPattern: '0 5 0 * * *', 
   name: 'lpdcBestuurseenheidCompleteReport',
@@ -16,7 +34,7 @@ export default {
     console.log('Getting all instances first');
 
     const instancesQuery = `
-      PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
+      ${SPARQL_PREFIXES}
       SELECT DISTINCT ?uriPubliekeDienstverlening WHERE {
         ?uriPubliekeDienstverlening a lpdcExt:InstancePublicService.
       }
@@ -42,15 +60,7 @@ export default {
 
 function generateDetailsUri(uri) {
     return `
-      PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-      PREFIX adms:    <http://www.w3.org/ns/adms#>
-      PREFIX dct:     <http://purl.org/dc/terms/>
-      PREFIX pav:     <http://purl.org/pav/>
-      PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
-      PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
-      PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
-      PREFIX schema:  <http://schema.org/>
-      PREFIX ext:     <http://mu.semte.ch/vocabularies/ext/>
+      ${SPARQL_PREFIXES}
 
       SELECT DISTINCT
         ?uriPubliekeDienstverlening ?naamBestuurseenheid ?aangemaaktDoor ?aangemaaktOp
@@ -103,11 +113,7 @@ function generateDetailsUri(uri) {
 
 function generateVoorwaardeQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX dct: <http://purl.org/dc/terms/>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX belgif:  <http://vocab.belgif.be/ns/publicservice#>
-    PREFIX m8g:     <http://data.europa.eu/m8g/>
+    ${SPARQL_PREFIXES}
 
     SELECT
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderVoorwaarde), "||", ?titelVoorwaarde); separator=" | ") AS ?titelVoorwaarde)
@@ -131,10 +137,7 @@ function generateVoorwaardeQuery(uri) {
 
 function generateProcedureQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX cpsv:    <http://purl.org/vocab/cpsv#>
-    PREFIX dct:     <http://purl.org/dc/terms/>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
+    ${SPARQL_PREFIXES}
 
     SELECT
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderProcedure), "||", ?titelProcedure); separator=" | ") AS ?titelProcedure)
@@ -160,10 +163,7 @@ function generateProcedureQuery(uri) {
 
 function generateKostenQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX m8g:     <http://data.europa.eu/m8g/>
-    PREFIX dct:     <http://purl.org/dc/terms/>
+    ${SPARQL_PREFIXES}
 
     SELECT
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderKosten), "||", ?titelKosten); separator=" | ") AS ?titelKosten)
@@ -181,10 +181,7 @@ function generateKostenQuery(uri) {
 
 function generateFinancieelVoordeel(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX cpsv:    <http://purl.org/vocab/cpsv#>
-    PREFIX dct:     <http://purl.org/dc/terms/>
+    ${SPARQL_PREFIXES}
     
     SELECT
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderFinancieelVoordeel), "||", ?titelFinancieelVoordeel); separator=" | ") AS ?titelFinancieelVoordeel)
@@ -202,10 +199,7 @@ function generateFinancieelVoordeel(uri) {
 
 function generateRegelgevingQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX m8g:     <http://data.europa.eu/m8g/>
-    PREFIX dct:     <http://purl.org/dc/terms/>
+    ${SPARQL_PREFIXES}
    
     SELECT ?regelgeving
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderRegelgevendeBron), "||", ?titelRegelgevendeBron); separator=" | ") AS ?titelRegelgevendeBron)
@@ -230,10 +224,8 @@ function generateRegelgevingQuery(uri) {
 
 function generateContactQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX m8g:     <http://data.europa.eu/m8g/>
-    PREFIX adres:   <https://data.vlaanderen.be/ns/adres#>
+    ${SPARQL_PREFIXES}
+
     SELECT
         (GROUP_CONCAT(DISTINCT CONCAT(str(?orderContact), "||", ?contactpuntEmail); separator=" | ") AS ?contactpuntEmail)
         (GROUP_CONCAT(DISTINCT CONCAT(str(?orderContact), "||", ?contactpuntTelefoon); separator=" | ") AS ?contactpuntTelefoon)
@@ -268,9 +260,7 @@ function generateContactQuery(uri) {
 
 function generateWebsiteQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX shacl: <http://www.w3.org/ns/shacl#>
-    PREFIX dct:     <http://purl.org/dc/terms/>
+    ${SPARQL_PREFIXES}
     
     SELECT 
       (GROUP_CONCAT(DISTINCT CONCAT(str(?orderWebsite), "||", ?titelWebsite); separator=" | ") AS ?titelWebsite)
@@ -290,9 +280,7 @@ function generateWebsiteQuery(uri) {
 
 function generateEigenschappenGeneralQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX dct:     <http://purl.org/dc/terms/>
-    PREFIX m8g:     <http://data.europa.eu/m8g/>
+    ${SPARQL_PREFIXES}
     
     SELECT ?startDatum ?eindDatum ?productTypeLabel
       (GROUP_CONCAT(DISTINCT ?targetAudienceLabel; separator=" | ") AS ?doelgroep)
@@ -345,8 +333,7 @@ function generateEigenschappenGeneralQuery(uri) {
 
 function generateEigenschappenCodelistsQuery(uri) {
   return `
-    PREFIX lpdcExt: <https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#>
-    PREFIX dct:     <http://purl.org/dc/terms/>
+    ${SPARQL_PREFIXES}
     
     SELECT 
       (GROUP_CONCAT(DISTINCT ?spatialLabel; separator=" | ") AS ?geografischToepassingsgebied)
