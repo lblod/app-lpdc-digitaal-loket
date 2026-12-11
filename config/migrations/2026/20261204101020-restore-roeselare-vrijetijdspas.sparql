@@ -1,0 +1,62 @@
+INSERT DATA { 
+  GRAPH <http://mu.semte.ch/graphs/organizations/3e58880a542424b73f85c9ffba8837b0da40d8c43e936c92603cde2015f5cdae/LoketLB-LPDCGebruiker> {
+
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://purl.org/dc/terms/source>	<https://ipdc.vlaanderen.be/id/concept/26a4b523-738c-4a47-93e6-e035d551101e> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://mu.semte.ch/vocabularies/ext/hasVersionedSource>	<https://ipdc.vlaanderen.be/id/conceptsnapshot/c7ff8c72-9219-4d03-a260-4a3f7f06151b> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#InstancePublicService> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#executingAuthorityLevel>	<https://productencatalogus.data.vlaanderen.be/id/concept/UitvoerendBestuursniveau/Lokaal> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://data.europa.eu/m8g/thematicArea>	<https://productencatalogus.data.vlaanderen.be/id/concept/Thema/CultuurSportVrijeTijd> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://purl.org/dc/terms/type>	<https://productencatalogus.data.vlaanderen.be/id/concept/Type/FinancieelVoordeel> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://purl.org/dc/terms/title>	"Vrijetijdspas"@nl .
+<https://productencatalogus.data.vlaanderen.be/id/concept/BevoegdBestuursniveau/Lokaal>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"Lokale overheid"@nl .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://data.europa.eu/m8g/hasCompetentAuthority>	<http://data.lblod.info/id/bestuurseenheden/3e58880a542424b73f85c9ffba8837b0da40d8c43e936c92603cde2015f5cdae> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#competentAuthorityLevel>	<https://productencatalogus.data.vlaanderen.be/id/concept/BevoegdBestuursniveau/Lokaal> .
+<https://productencatalogus.data.vlaanderen.be/id/concept/Doelgroep/Burger>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"Burger"@nl .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#dutchLanguageVariant>	"nl" .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://schema.org/startDate>	"2024-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://purl.org/dc/terms/description>	"<div lang=\"nl-BE\" data-say-document=\"true\"><p class=\"say-paragraph\">Met de Vrijetijdspas krijg je korting voor activiteiten in je vrije tijd (cultuur, sport, opleiding, lidgeld vereniging, ...)</p><p class=\"say-paragraph\">Veel diensten en verenigingen in Roeselare geven korting aan mensen met een Vrijetijdspas. </p><p class=\"say-paragraph\">Je krijgt met de Vrijetijdspas bijvoorbeeld korting bij</p><ul hierarchical=\"false\" class=\"say-bullet-list\" style=\"\"><li class=\"say-list-item\" data-list-marker=\"1. \"><p class=\"say-paragraph\">voorstellingen in cultuurhuis De Spil</p></li><li class=\"say-list-item\" data-list-marker=\"2. \"><p class=\"say-paragraph\">activiteiten van kenniscentrum ARhus,</p></li><li class=\"say-list-item\" data-list-marker=\"3. \"><p class=\"say-paragraph\">Zapper speelpleinwerking en kampen</p></li><li class=\"say-list-item\" data-list-marker=\"4. \"><p class=\"say-paragraph\">lessen in de academies STAP en SASK</p></li><li class=\"say-list-item\" data-list-marker=\"5. \"><p class=\"say-paragraph\">opleidingen van CVO Roeselare</p></li><li class=\"say-list-item\" data-list-marker=\"6. \"><p class=\"say-paragraph\"><a href=\"https://www.roeselare.be/sites/default/files/2026-06/lijst-vt-pas-2026.pdf\" target=\"_blank\" class=\"say-pill say-link\">lidgeld bij tal van Roeselaarse verenigingen.</a></p></li></ul></div>"@nl .
+<https://productencatalogus.data.vlaanderen.be/id/concept/Type/FinancieelVoordeel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"Financieel voordeel"@nl .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#targetAudience>	<https://productencatalogus.data.vlaanderen.be/id/concept/Doelgroep/Burger> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://mu.semte.ch/vocabularies/core/uuid>	"36b6fbe6-2670-4952-bfa1-f44ae78bcddc" .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://schema.org/dateCreated>	"2023-12-07T14:43:36.047Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://schema.org/productID>	"40" .
+<https://productencatalogus.data.vlaanderen.be/id/concept/Thema/CultuurSportVrijeTijd>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"Cultuur, Sport en Vrije Tijd"@nl .
+<https://productencatalogus.data.vlaanderen.be/id/concept/UitvoerendBestuursniveau/Lokaal>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"Lokale overheid"@nl .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#hasExecutingAuthority>	<http://data.lblod.info/id/bestuurseenheden/3e58880a542424b73f85c9ffba8837b0da40d8c43e936c92603cde2015f5cdae> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc> <http://purl.org/pav/createdBy>	<http://data.lblod.info/id/bestuurseenheden/3e58880a542424b73f85c9ffba8837b0da40d8c43e936c92603cde2015f5cdae> .
+
+<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://purl.org/vocab/cpsv#Rule> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://vocab.belgif.be/ns/publicservice#hasRequirement>	<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4> .
+<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://mu.semte.ch/vocabularies/core/uuid>	"39f937f0-b0fb-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://data.europa.eu/m8g/Requirement> .
+<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://mu.semte.ch/vocabularies/core/uuid>	"d976aac0-c185-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://purl.org/dc/terms/description>	"<div lang=\"nl-BE\" data-say-document=\"true\"><ul hierarchical=\"false\" class=\"say-bullet-list\" style=\"\"><li class=\"say-list-item\" data-list-marker=\"1. \"><p class=\"say-paragraph\">Je woont in Roeselare \u00E9n</p><ul hierarchical=\"false\" class=\"say-bullet-list\" style=\"\"><li class=\"say-list-item\" data-list-marker=\"1. \"><p class=\"say-paragraph\">je hebt verhoogde tegemoetkoming voor gezondheidszorgen bij je mutualiteit</p><p class=\"say-paragraph\">OF</p></li><li class=\"say-list-item\" data-list-marker=\"2. \"><p class=\"say-paragraph\">je hebt het financieel moeilijk, waardoor vrije tijd meestal te duur is voor je. <a href=\"https://roeselare.be/nl/openingsuren-en-contact/welzijnshuis\" target=\"_blank\" class=\"say-pill say-link\">Het Welzijnshuis</a> onderzoekt in dit geval of je recht hebt op een Vrijetijdspas.</p></li></ul></li></ul></div>"@nl .
+<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://purl.org/dc/terms/title>	"Procedure"@nl .
+<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://www.w3.org/ns/shacl#order>	"0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://purl.org/vocab/cpsv#follows>	<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459> .
+<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://www.w3.org/ns/shacl#order>	"0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://purl.org/dc/terms/description>	"<p data-indentation-level=\"0\">Om de twee jaar wordt de vrijetijdspas automatisch bezorgd aan de inwoners die recht hebben op een verhoogde tegemoetkoming voor gezondheidszorgen.</p><p data-indentation-level=\"0\">Kom je in de tussenperiode wonen in Roeselare dan zal deze niet automatisch toegekend worden. Deze kan wel aangevraagd worden:</p><ul __rdfaid=\"6d70519d-cf31-4e14-8897-1f36bf338c39\"><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in het Welzijnshuis (met een attest van je mutualiteit en/of onderzoek van je gezinsinkomen</p></li><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in het Vrijetijdspunt (enkel met een attest van je mutualiteit)</p></li><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in VOC Opstap (enkel met een attest van je mutualiteit)</p></li></ul><p data-indentation-level=\"0\"><strong>Wat moet je meebrengen?</strong></p><ul __rdfaid=\"e2ac3638-940b-4312-ad36-5d1e73a96242\"><li __rdfaid=\"18995a20-2b0a-4d41-b175-49b6f6b599f1\"><p data-indentation-level=\"0\">je identiteitskaart</p></li><li __rdfaid=\"18995a20-2b0a-4d41-b175-49b6f6b599f1\"><p data-indentation-level=\"0\">een attest van je mutualiteit dat je recht hebt op verhoogde tegemoetkoming</p></li></ul>"@nl .
+<http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://purl.org/dc/terms/title>	"Voorwaarde"@nl .
+
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://mu.semte.ch/vocabularies/core/uuid>	"d998d8c0-c185-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://www.w3.org/ns/shacl#order>	"0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#gemeentenaam>	"Roeselare"@nl .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<http://mu.semte.ch/vocabularies/core/uuid>	"d998d8c0-c185-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#Adresvoorstelling.huisnummer>	"15"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#Straatnaam>	"Polenplein"@nl .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/email>	"vrijetijd@roeselare.be"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/url>	"https://www.roeselare.be/vrije-tijd/vrijetijdspas"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://data.europa.eu/m8g/hasContactPoint>	<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf> .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/ns/locn#Address> .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#address>	<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868> .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://schema.org/ContactPoint> .
+<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/telephone>	"051 26 24 00"^^<http://www.w3.org/2001/XMLSchema#string> .
+
+
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#land>	"Belgi\u00EB"@nl .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#postcode>	"8800" .
+<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#verwijstNaar>	<https://data.vlaanderen.be/id/adres/2151656> .
+
+
+    }
+}
