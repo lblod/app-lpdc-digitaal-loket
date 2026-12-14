@@ -1,7 +1,7 @@
 """
-Test app for the span extraction: pick a municipality and one of its decisions, see the text the service processes
-(the decision's prov:value), start a task, and see the candidate LPDC fields highlighted. The highlights are read from
-the annotations the service wrote to the triplestore.
+Test app for the span extraction: pick a municipality and one of its decisions or uploaded source documents, see the
+text the service processes (the decision's prov:value, the document's lpdc:extractedHtml), start a task, and see the
+candidate LPDC fields highlighted. The highlights are read from the annotations the service wrote to the triplestore.
 """
 import html
 import math
@@ -12,7 +12,10 @@ import requests
 import streamlit as st
 import streamlit.components.v1 as components
 
-SPARQL_ENDPOINT = os.environ.get("SPARQL_ENDPOINT", "http://virtuoso:8890/sparql")
+# Through mu-auth (sparql-parser), with sudo: it stores long literals (e.g. a source document's extracted HTML) in
+# Virtuoso as abbreviation IRIs, and only expands them for queries through it
+SPARQL_ENDPOINT = os.environ.get("SPARQL_ENDPOINT", "http://database:8890/sparql")
+SUDO = {"mu-auth-sudo": "true"}
 SERVICE_URL = os.environ.get("SERVICE_URL", "http://shape-ner-service")
 AI_GRAPH = os.environ.get("AI_GRAPH", "http://mu.semte.ch/graphs/shape-ner-test")
 JOB_GRAPH = os.environ.get("JOB_GRAPH", "http://mu.semte.ch/graphs/jobs")
@@ -28,6 +31,8 @@ PREFIXES = {
     "http://www.w3.org/2000/01/rdf-schema#": "rdfs:",
     "http://www.w3.org/ns/dcat#": "dcat:",
     "http://purl.org/pav/": "pav:",
+    "http://www.w3.org/ns/prov#": "prov:",
+    "http://data.lblod.info/vocabularies/lpdc/": "lpdc:",
 }
 # The field a span is a candidate for, by its predicate: the instance's own properties, and the relations to its nested
 # items (whose span counts as their description). Labels as in frontend-lpdc where it has them, otherwise ours
@@ -76,13 +81,13 @@ FIELDS = {
 
 def sparql(query: str) -> list[dict]:
     response = requests.post(SPARQL_ENDPOINT, data={"query": query},
-                             headers={"Accept": "application/sparql-results+json"}, timeout=120)
+                             headers={"Accept": "application/sparql-results+json", **SUDO}, timeout=120)
     response.raise_for_status()
     return [{key: value["value"] for key, value in row.items()} for row in response.json()["results"]["bindings"]]
 
 
 def sparql_update(update: str) -> None:
-    requests.post(SPARQL_ENDPOINT, data={"update": update}, timeout=120).raise_for_status()
+    requests.post(SPARQL_ENDPOINT, data={"update": update}, headers=SUDO, timeout=120).raise_for_status()
 
 
 # A decision's municipality: the administrative unit governed by the body that passed it. eli:passed_by refers to the
@@ -100,16 +105,33 @@ UNIT_PREFIXES = """
     PREFIX generiek: <https://data.vlaanderen.be/ns/generiek#>
     PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
     PREFIX prov: <http://www.w3.org/ns/prov#>
+    PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+    PREFIX lpdc: <http://data.lblod.info/vocabularies/lpdc/>
+    PREFIX dct: <http://purl.org/dc/terms/>
 """
+# An uploaded source document's municipality: the one whose organisation graph holds it,
+# http://mu.semte.ch/graphs/organizations/<uuid of the administrative unit>/LoketLB-LPDCGebruiker
+UNIT_OF_DOCUMENT = """
+    GRAPH ?graph { ?document a lpdc:SourceDocument }
+    ?unit a besluit:Bestuurseenheid ; mu:uuid ?id .
+    FILTER(STRSTARTS(STR(?graph), CONCAT("http://mu.semte.ch/graphs/organizations/", STR(?id), "/")))
+"""
+TEXT_OF_DECISION = "http://www.w3.org/ns/prov#value"
+TEXT_OF_DOCUMENT = "http://data.lblod.info/vocabularies/lpdc/extractedHtml"
 
 
 @st.cache_data(ttl=600)
 def municipalities() -> list[dict]:
-    """The administrative units that passed decisions, with their name. Decisions can be in any graph."""
+    """
+    The administrative units that passed decisions or uploaded source documents, with their name. Decisions can be in
+    any graph.
+    """
     return sparql(f"""
         {UNIT_PREFIXES}
         SELECT ?unit (SAMPLE(?name) AS ?label) WHERE {{
-          {{ SELECT DISTINCT ?unit WHERE {{ ?decision a besluit:Besluit . {UNIT_OF_DECISION} }} }}
+          {{ SELECT DISTINCT ?unit WHERE {{
+               {{ ?decision a besluit:Besluit . {UNIT_OF_DECISION} }} UNION {{ {UNIT_OF_DOCUMENT} }}
+          }} }}
           OPTIONAL {{ ?unit skos:prefLabel ?name }}
         }} GROUP BY ?unit ORDER BY ?label
     """)
@@ -133,14 +155,33 @@ def decisions(unit: str) -> list[dict]:
     """)
 
 
-def decision_text(decision: str) -> str:
-    """The text the service processes: the decision's prov:value, in any graph."""
-    rows = sparql(f"SELECT ?value WHERE {{ <{decision}> <http://www.w3.org/ns/prov#value> ?value }}")
+@st.cache_data(ttl=60)
+def source_documents(unit: str) -> list[dict]:
+    """
+    The source documents the municipality uploaded, with exactly one lpdc:extractedHtml (made by
+    lpdc-document-to-html-service): the service processes that one literal. One without it is not converted yet.
+    """
+    return sparql(f"""
+        {UNIT_PREFIXES}
+        SELECT ?document (SAMPLE(?t) AS ?title) (SAMPLE(?m) AS ?modified) WHERE {{
+          {{ SELECT ?document WHERE {{
+               {UNIT_OF_DOCUMENT.replace("?unit", f"<{unit}>")}
+               ?document lpdc:extractedHtml ?html .
+             }} GROUP BY ?document HAVING (COUNT(DISTINCT ?html) = 1) }}
+          OPTIONAL {{ ?document eli:title ?t }}
+          OPTIONAL {{ ?document dct:modified ?m }}
+        }} GROUP BY ?document ORDER BY DESC(?modified)
+    """)
+
+
+def input_text(uri: str, predicate: str) -> str:
+    """The text the service processes: the input's value of the predicate, in any graph."""
+    rows = sparql(f"SELECT ?value WHERE {{ <{uri}> <{predicate}> ?value }}")
     return rows[0]["value"] if rows else ""
 
 
-def annotations(decision: str) -> list[dict]:
-    """The candidate spans the service annotated on the decision, read from the AI graph."""
+def annotations(source: str) -> list[dict]:
+    """The candidate spans the service annotated on the decision or document, read from the AI graph."""
     rows = sparql(f"""
         PREFIX oa: <http://www.w3.org/ns/oa#>
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -149,8 +190,8 @@ def annotations(decision: str) -> list[dict]:
           GRAPH <{AI_GRAPH}> {{
             ?annotation a oa:Annotation ;
                 oa:motivatedBy oa:linking ;
-                oa:hasBody [ rdf:subject <{decision}> ; rdf:predicate ?field ; rdf:object ?text ] ;
-                oa:hasTarget [ oa:hasSource <{decision}> ;
+                oa:hasBody [ rdf:subject <{source}> ; rdf:predicate ?field ; rdf:object ?text ] ;
+                oa:hasTarget [ oa:hasSource <{source}> ;
                                oa:hasSelector [ oa:start ?start ; oa:end ?end ] ] .
             ?activity prov:generated ?annotation .
           }}
@@ -161,15 +202,15 @@ def annotations(decision: str) -> list[dict]:
     return sorted(rows, key=lambda row: (row["start"], -row["end"]))
 
 
-def delete_annotations(decision: str) -> None:
-    """Delete the annotations on the decision, so that a new task processes it again."""
+def delete_annotations(source: str) -> None:
+    """Delete the annotations on the decision or document, so that a new task processes it again."""
     sparql_update(f"""
         PREFIX oa: <http://www.w3.org/ns/oa#>
         DELETE {{ GRAPH <{AI_GRAPH}> {{ ?annotation ?p ?o . ?body ?bp ?bo . ?target ?tp ?to . ?selector ?sp ?so .
                                        ?activity <http://www.w3.org/ns/prov#generated> ?annotation . }} }}
         WHERE {{ GRAPH <{AI_GRAPH}> {{
           ?annotation oa:hasTarget ?target ; oa:hasBody ?body ; ?p ?o .
-          ?target oa:hasSource <{decision}> ; ?tp ?to .
+          ?target oa:hasSource <{source}> ; ?tp ?to .
           OPTIONAL {{ ?target oa:hasSelector ?selector . ?selector ?sp ?so . }}
           ?body ?bp ?bo .
           OPTIONAL {{ ?activity <http://www.w3.org/ns/prov#generated> ?annotation . }}
@@ -285,20 +326,39 @@ def highlighted(text: str, spans: list[dict], palette: dict[str, str]) -> str:
 st.set_page_config(page_title="LPDC spans", layout="wide")
 st.title("LPDC candidate spans")
 
+def clear(*keys: str) -> None:
+    """Clear the dropdowns with these keys: one input is shown at a time."""
+    for key in keys:
+        st.session_state[key] = None
+
+
 places = municipalities()
 place = st.selectbox("Municipality", places, format_func=lambda p: p.get("label") or p["unit"], index=None,
-                     placeholder="Choose a municipality")
+                     placeholder="Choose a municipality", on_change=clear, args=("decision", "document"))
 if not place:
     st.stop()
 
-options = decisions(place["unit"])
-decision = st.selectbox(f"Decision ({len(options)} with one prov:value)", options, index=None,
-                        format_func=lambda d: f"{d.get('title', '(no title)')[:120]}  |  {d['decision']}",
-                        placeholder="Choose a decision")
-if not decision:
+# A decision or an uploaded source document: choosing one clears the other
+decision_options = decisions(place["unit"])
+document_options = source_documents(place["unit"])
+pick_decision, pick_document = st.columns([1, 1])
+decision = pick_decision.selectbox(
+    f"Decision ({len(decision_options)} with one prov:value)", decision_options, index=None, key="decision",
+    format_func=lambda d: f"{d.get('title', '(no title)')[:120]}  |  {d['decision']}",
+    placeholder="Choose a decision", on_change=clear, args=("document",))
+document = pick_document.selectbox(
+    f"Uploaded source document ({len(document_options)} converted to HTML)", document_options, index=None,
+    key="document",
+    format_func=lambda d: f"{d.get('title', '(no title)')}  |  {d.get('modified', '')[:16].replace('T', ' ')}"
+                          f"  |  {d['document']}",
+    placeholder="Choose a source document", on_change=clear, args=("decision",))
+if decision:
+    uri, text_property = decision["decision"], TEXT_OF_DECISION
+elif document:
+    uri, text_property = document["document"], TEXT_OF_DOCUMENT
+else:
     st.stop()
-uri = decision["decision"]
-text = decision_text(uri)
+text = input_text(uri, text_property)
 
 found = annotations(uri)
 left, right = st.columns([1, 1])
@@ -319,7 +379,7 @@ if left.button("Find LPDC fields", type="primary", disabled=bool(found)):
         st.error(f"Task {task} ended with status {status}; see the service logs")
     found = annotations(uri)
 if found:
-    right.caption("This decision was processed before: a new task would skip it.")
+    right.caption("This input was processed before: a new task would skip it.")
     if right.button("Delete its annotations"):
         delete_annotations(uri)
         st.rerun()
@@ -332,14 +392,14 @@ if found:
     st.html(STYLE + '<div class="legend">' + "".join(
         f'<mark style="background:{palette[f]}">{html.escape(label(f))}</mark>' for f in shown) + "</div>")
 
-# In an iframe of its own, which runs the hover script (st.html does not run scripts), and in which the decision's
+# In an iframe of its own, which runs the hover script (st.html does not run scripts), and in which the text's
 # indented lines stay as they are (st.markdown would turn them into code blocks)
 components.html(highlighted(text, found, palette) + TOOLTIP, height=650, scrolling=True)
 
 if found:
     mismatches = [s for s in found if text[s["start"]:s["end"]] != s["text"]]
     if mismatches:
-        st.warning(f"{len(mismatches)} annotations do not select their own text in this prov:value")
+        st.warning(f"{len(mismatches)} annotations do not select their own text in this {short(text_property)}")
     for row in usage(sorted({s["activity"] for s in found})):
         st.info(usage_line(row))
     st.subheader(f"{len(found)} candidate spans")

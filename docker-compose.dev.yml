@@ -153,8 +153,8 @@ services:
       MODE: "development"
       SEGMENTATION__LLM__API_KEY: "<insert key here>"
       ALLOW_MU_AUTH_SUDO: "true"
-      MU_SPARQL_ENDPOINT: http://virtuoso:8890/sparql
-      MU_SPARQL_UPDATEPOINT: http://virtuoso:8890/sparql
+      MU_SPARQL_ENDPOINT: http://database:8890/sparql
+      MU_SPARQL_UPDATEPOINT: http://database:8890/sparql
       # Jobs go to the jobs graph, where the model's ext:openrouterId is (for the cost); data containers and
       # annotations to one test graph of their own, easy to delete afterwards
       JOB_GRAPH: http://mu.semte.ch/graphs/jobs
@@ -176,7 +176,7 @@ services:
     ports:
       - "8501:8501"
     environment:
-      SPARQL_ENDPOINT: http://virtuoso:8890/sparql
+      SPARQL_ENDPOINT: http://database:8890/sparql
       SERVICE_URL: http://shape-ner-service
       JOB_GRAPH: http://mu.semte.ch/graphs/jobs
       AI_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
