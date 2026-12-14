@@ -140,5 +140,51 @@ services:
       CONFIG_PATH: /config/config-ollama.json
     restart: "no"
 
+  ################################################################################
+  # shape-ner-service and its demo app (see tools/shape-ner-demo/README.md)
+  ################################################################################
+
+  shape-ner-service:
+    # Built from a local checkout of shape-ner-service, next to this repository
+    build:
+      context: ../shape-ner-service
+    environment:
+      # Reloads on changes to the mounted source
+      MODE: "development"
+      SEGMENTATION__LLM__API_KEY: "<insert key here>"
+      ALLOW_MU_AUTH_SUDO: "true"
+      MU_SPARQL_ENDPOINT: http://virtuoso:8890/sparql
+      MU_SPARQL_UPDATEPOINT: http://virtuoso:8890/sparql
+      # Jobs go to the jobs graph, where the model's ext:openrouterId is (for the cost); data containers and
+      # annotations to one test graph of their own, easy to delete afterwards
+      JOB_GRAPH: http://mu.semte.ch/graphs/jobs
+      DATA_CONTAINER_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
+      AI_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
+      CONFIG_PATH: /config/config.json
+      # The service records its configuration (this service in this compose file, mounted below) with its agent
+      COMPOSE_FILE: /tmp/docker-compose.yaml
+      COMPOSE_SERVICE: shape-ner-service
+    volumes:
+      - ../shape-ner-service:/app
+      - ../shape-ner-service/config:/config:ro
+      - ./docker-compose.dev.yml:/tmp/docker-compose.yaml:ro
+    restart: "no"
+
+  shape-ner-demo:
+    build:
+      context: ./tools/shape-ner-demo
+    ports:
+      - "8501:8501"
+    environment:
+      SPARQL_ENDPOINT: http://virtuoso:8890/sparql
+      SERVICE_URL: http://shape-ner-service
+      JOB_GRAPH: http://mu.semte.ch/graphs/jobs
+      AI_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
+    volumes:
+      - ./tools/shape-ner-demo/app.py:/app/app.py:ro
+    depends_on:
+      - shape-ner-service
+    restart: "no"
+
 volumes:
   ollama-models:
