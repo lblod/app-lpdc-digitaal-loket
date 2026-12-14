@@ -38,24 +38,23 @@ INSERT DATA {
 <http://mu.semte.ch/blank#2e1ace2f-5673-48a7-956f-1427c2514459>	<http://purl.org/dc/terms/description>	"<p data-indentation-level=\"0\">Om de twee jaar wordt de vrijetijdspas automatisch bezorgd aan de inwoners die recht hebben op een verhoogde tegemoetkoming voor gezondheidszorgen.</p><p data-indentation-level=\"0\">Kom je in de tussenperiode wonen in Roeselare dan zal deze niet automatisch toegekend worden. Deze kan wel aangevraagd worden:</p><ul __rdfaid=\"6d70519d-cf31-4e14-8897-1f36bf338c39\"><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in het Welzijnshuis (met een attest van je mutualiteit en/of onderzoek van je gezinsinkomen</p></li><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in het Vrijetijdspunt (enkel met een attest van je mutualiteit)</p></li><li __rdfaid=\"5a12ab34-66d1-4a20-9f9c-a6a05c0c25ae\"><p data-indentation-level=\"0\">in VOC Opstap (enkel met een attest van je mutualiteit)</p></li></ul><p data-indentation-level=\"0\"><strong>Wat moet je meebrengen?</strong></p><ul __rdfaid=\"e2ac3638-940b-4312-ad36-5d1e73a96242\"><li __rdfaid=\"18995a20-2b0a-4d41-b175-49b6f6b599f1\"><p data-indentation-level=\"0\">je identiteitskaart</p></li><li __rdfaid=\"18995a20-2b0a-4d41-b175-49b6f6b599f1\"><p data-indentation-level=\"0\">een attest van je mutualiteit dat je recht hebt op verhoogde tegemoetkoming</p></li></ul>"@nl .
 <http://mu.semte.ch/blank#888bf46f-9fbc-40a4-b0c8-9441336deaa4>	<http://purl.org/dc/terms/title>	"Voorwaarde"@nl .
 
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://mu.semte.ch/vocabularies/core/uuid>	"d998d8c0-c185-11f1-88b3-6d742c40b4d2" .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://www.w3.org/ns/shacl#order>	"0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#gemeentenaam>	"Roeselare"@nl .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<http://mu.semte.ch/vocabularies/core/uuid>	"d998d8c0-c185-11f1-88b3-6d742c40b4d2" .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#Adresvoorstelling.huisnummer>	"15"^^<http://www.w3.org/2001/XMLSchema#string> .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#Straatnaam>	"Polenplein"@nl .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/email>	"vrijetijd@roeselare.be"^^<http://www.w3.org/2001/XMLSchema#string> .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/url>	"https://www.roeselare.be/vrije-tijd/vrijetijdspas"^^<http://www.w3.org/2001/XMLSchema#string> .
-<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://data.europa.eu/m8g/hasContactPoint>	<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf> .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/ns/locn#Address> .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#address>	<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868> .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://schema.org/ContactPoint> .
-<http://mu.semte.ch/blank#f8fc3b24-6c47-47e4-882f-7e32647c65bf>	<http://schema.org/telephone>	"051 26 24 00"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<http://mu.semte.ch/vocabularies/core/uuid>	"3a0286c0-b0fb-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#Adresvoorstelling.huisnummer>	"15" .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#address>	<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8> .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://mu.semte.ch/vocabularies/core/uuid>	"39ff2b60-b0fb-11f1-88b3-6d742c40b4d2" .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/ns/locn#Address> .
+<http://data.lblod.info/id/public-service/36b6fbe6-2670-4952-bfa1-f44ae78bcddc>	<http://data.europa.eu/m8g/hasContactPoint>	<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4> .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://www.w3.org/ns/shacl#order>	"0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://schema.org/email>	"vrijetijd@roeselare.be" .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#gemeentenaam>	"Roeselare"@nl .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#Straatnaam>	"Polenplein"@nl .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://schema.org/telephone>	"051 26 24 00" .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://schema.org/ContactPoint> .
+<http://mu.semte.ch/blank#952173e3-b5b0-4e5c-9004-fb2bc0b9b3e4>	<http://schema.org/url>	"https://www.roeselare.be/vrije-tijd/vrijetijdspas" .
 
-
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#land>	"Belgi\u00EB"@nl .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#postcode>	"8800" .
-<http://mu.semte.ch/blank#b0391acf-2ac8-4bcf-af6f-c0e9af1f5868>	<https://data.vlaanderen.be/ns/adres#verwijstNaar>	<https://data.vlaanderen.be/id/adres/2151656> .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#land>	"Belgi\u00EB"@nl .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#postcode>	"8800" .
+<http://mu.semte.ch/blank#835b00a0-929d-4db6-a4b7-d691148fb7a8>	<https://data.vlaanderen.be/ns/adres#verwijstNaar>	<https://data.vlaanderen.be/id/adres/2151656> .
 
 
     }
