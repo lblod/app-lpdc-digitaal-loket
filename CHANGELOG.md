@@ -1,4 +1,4 @@
-## Unreleased
+## v0.40.0 (2026-12-15)
 - Update frontend:
   - [v0.37.0](https://github.com/lblod/frontend-lpdc/blob/03a7d19d363026237cf23416970ea0234334147f/CHANGELOG.md#v0370-2026-11-30) [LPDC-1797]
 - Bump lpdc-publish to [v0.22.1] (https://github.com/lblod/lpdc-publish-service/releases/tag/v0.22.1) [LPDC-1782]
