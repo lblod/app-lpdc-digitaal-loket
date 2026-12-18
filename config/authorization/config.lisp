@@ -106,7 +106,8 @@
   ("org:Organization" -> _)
   ("organisatie:TypeVestiging" -> _)
   ("organisatie:OrganisatieStatusCode" -> _)
-  ("foaf:OnlineAccount" -> _)) ;; only this is needed for login
+  ("foaf:OnlineAccount" -> _) ;; only this is needed for login
+  ("foaf:Agent" -> _))
 
 (define-graph organizations-ipdc-lpdc ("http://mu.semte.ch/graphs/organizations/")
   ("ipdc-lpdc:ConceptualPublicService" -> _)
@@ -134,7 +135,18 @@
   ("schema2:DataFeedItem" -> _)
   ("skos:Concept" -> _)
   ("ipdc-lpdc:NotificationRuleConfig" -> _)
-  ("ipdc-lpdc:NotificationPreference" -> _))
+  ("ipdc-lpdc:NotificationPreference" -> _)
+  ("nfo:RemoteDataObject" -> _)
+  ("nfo:FileDataObject" -> _)
+  ("nfo:DataContainer" -> _)
+  ("task:Task" -> _)
+  ("cogs:Job" -> _)
+  ("lpdc:SourceDocument" -> _)
+  ("besluit:Besluit" -> "lpdc:sourceDocumentInstance")
+  ("lpdc:FieldGeneration" -> _)
+  ("ext:AICall" -> _)
+  ("prov:Activity" -> _)
+  ("core:Error" -> _))
 
 (define-graph org ("http://mu.semte.ch/graphs/organizations/")
   ("foaf:Person" -> _)
@@ -210,6 +222,16 @@
                         ext:sessionRole ?session_role.
             FILTER( ?session_role = \"LoketLB-AdminDashboardLPDC\" )
           }")
+
+(supply-allowed-group "logged-in"
+  :parameters ()
+  :query "PREFIX session: <http://mu.semte.ch/vocabularies/session/>
+          SELECT ?account WHERE { <SESSION_ID> session:account ?account } LIMIT 1")
+
+(with-scope "http://services.semantic.works/check-url-service"
+  (grant (read)
+    :to-graph (sessions)
+    :for-allowed-group "logged-in"))
 
 (grant (read)
   :to-graph (public)

@@ -95,7 +95,9 @@ defmodule Dispatcher do
     forward conn, path, "http://cache/files/"
   end
 
-  # File service
+  delete "/files/*path" do
+    forward conn, path, "http://file/files/"
+  end
 
   post "/files/*path", @any do
     forward conn, path, "http://file/files/"
@@ -111,11 +113,15 @@ defmodule Dispatcher do
     forward conn, path, "http://file/files/"
   end
 
+  match "/remote-data-objects/*path" do
+    forward conn, path, "http://resource/remote-data-objects/"
+  end
+
   #################################################################
   # master-job-domain.lisp
   #################################################################
   match "/jobs/*path", @json do
-    forward conn, path, "http://cache/jobs/"
+    forward conn, path, "http://resource/jobs/"
   end
 
   match "/tasks/*path" do
@@ -148,6 +154,57 @@ defmodule Dispatcher do
 
   match "/log-sources/*path" do
     forward conn, path, "http://resource/log-sources/"
+  end
+
+  #################################################################
+  # source-document-generation.lisp
+  #################################################################
+  match "/field-generations/*path", @json do
+    forward conn, path, "http://cache/field-generations/"
+  end
+
+  match "/generation-activities/*path", @json do
+    forward conn, path, "http://cache/generation-activities/"
+  end
+
+  match "/source-documents/*path", @json do
+    forward conn, path, "http://cache/source-documents/"
+  end
+
+  match "/check-link/*path", @json do
+    forward conn, path, "http://check-url/"
+  end
+
+  #################################################################
+  # besluit.lisp
+  #################################################################
+
+  match "/agenda-items/*path", @json do
+    forward conn, path, "http://resource/agenda-items/"
+  end
+
+  match "/agenda-item-handlings/*path", @json do
+    forward conn, path, "http://resource/agenda-item-handlings/"
+  end
+
+  match "/articles/*path", @json do
+    forward conn, path, "http://resource/articles/"
+  end
+
+  match "/governing-bodies/*path", @json do
+    forward conn, path, "http://resource/governing-bodies/"
+  end
+
+  match "/governing-body-classification-codes/*path", @json do
+    forward conn, path, "http://resource/governing-body-classification-codes/"
+  end
+
+  match "/resolutions/*path", @json do
+    forward conn, path, "http://resource/resolutions/"
+  end
+
+  match "/zittingen/*path", @json do
+    forward conn, path, "http://resource/zittingen/"
   end
 
   #################################################################
@@ -225,7 +282,7 @@ defmodule Dispatcher do
   end
 
   #################################################################
-  # Subscription
+  # Notifications
   #################################################################
 
   match "/notification-rules/*path", @json do
@@ -238,6 +295,14 @@ defmodule Dispatcher do
 
   match "/notification-preferences/*path", @json do
     forward conn, path, "http://resource/notification-preferences/"
+  end
+
+  #################################################################
+  # Heerlijk Helder
+  #################################################################
+
+  post "/hh-rewrites" do
+    forward conn, [], "http://hh-rewrite/hh-rewrites"
   end
 
   #################################################################
