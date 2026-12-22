@@ -141,13 +141,13 @@ services:
     restart: "no"
 
   ################################################################################
-  # shape-ner-service and its demo app (see tools/shape-ner-demo/README.md)
+  # lpdc-snippet-detection-service and its demo app (see tools/lpdc-snippet-detection-demo/README.md)
   ################################################################################
 
-  shape-ner-service:
-    # Built from a local checkout of shape-ner-service, next to this repository
+  lpdc-snippet-detection-service:
+    # Built from a local checkout of lpdc-snippet-detection-service, next to this repository
     build:
-      context: ../shape-ner-service
+      context: ../lpdc-snippet-detection-service
     environment:
       # Reloads on changes to the mounted source
       MODE: "development"
@@ -158,32 +158,32 @@ services:
       # Jobs go to the jobs graph, where the model's ext:openrouterId is (for the cost); data containers and
       # annotations to one test graph of their own, easy to delete afterwards
       JOB_GRAPH: http://mu.semte.ch/graphs/jobs
-      DATA_CONTAINER_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
-      AI_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
+      DATA_CONTAINER_GRAPH: http://mu.semte.ch/graphs/lpdc-snippet-detection-test
+      AI_GRAPH: http://mu.semte.ch/graphs/lpdc-snippet-detection-test
       CONFIG_PATH: /config/config.json
       # The service records its configuration (this service in this compose file, mounted below) with its agent
       COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: shape-ner-service
+      COMPOSE_SERVICE: lpdc-snippet-detection-service
     volumes:
-      - ../shape-ner-service:/app
-      - ../shape-ner-service/config:/config:ro
+      - ../lpdc-snippet-detection-service:/app
+      - ../lpdc-snippet-detection-service/config:/config:ro
       - ./docker-compose.dev.yml:/tmp/docker-compose.yaml:ro
     restart: "no"
 
-  shape-ner-demo:
+  lpdc-snippet-detection-demo:
     build:
-      context: ./tools/shape-ner-demo
+      context: ./tools/lpdc-snippet-detection-demo
     ports:
       - "8501:8501"
     environment:
       SPARQL_ENDPOINT: http://database:8890/sparql
-      SERVICE_URL: http://shape-ner-service
+      SERVICE_URL: http://lpdc-snippet-detection-service
       JOB_GRAPH: http://mu.semte.ch/graphs/jobs
-      AI_GRAPH: http://mu.semte.ch/graphs/shape-ner-test
+      AI_GRAPH: http://mu.semte.ch/graphs/lpdc-snippet-detection-test
     volumes:
-      - ./tools/shape-ner-demo/app.py:/app/app.py:ro
+      - ./tools/lpdc-snippet-detection-demo/app.py:/app/app.py:ro
     depends_on:
-      - shape-ner-service
+      - lpdc-snippet-detection-service
     restart: "no"
 
 volumes:

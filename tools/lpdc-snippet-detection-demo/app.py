@@ -16,8 +16,8 @@ import streamlit.components.v1 as components
 # Virtuoso as abbreviation IRIs, and only expands them for queries through it
 SPARQL_ENDPOINT = os.environ.get("SPARQL_ENDPOINT", "http://database:8890/sparql")
 SUDO = {"mu-auth-sudo": "true"}
-SERVICE_URL = os.environ.get("SERVICE_URL", "http://shape-ner-service")
-AI_GRAPH = os.environ.get("AI_GRAPH", "http://mu.semte.ch/graphs/shape-ner-test")
+SERVICE_URL = os.environ.get("SERVICE_URL", "http://lpdc-snippet-detection-service")
+AI_GRAPH = os.environ.get("AI_GRAPH", "http://mu.semte.ch/graphs/lpdc-snippet-detection-test")
 JOB_GRAPH = os.environ.get("JOB_GRAPH", "http://mu.semte.ch/graphs/jobs")
 
 STATUS = "http://redpencil.data.gift/id/concept/JobStatus/"
