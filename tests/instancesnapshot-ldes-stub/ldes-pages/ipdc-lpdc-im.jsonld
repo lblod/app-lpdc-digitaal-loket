@@ -384,6 +384,10 @@
           "@id": "http://schema.org/email",
           "@type": "http://www.w3.org/2001/XMLSchema#string"
         },
+        "naam": {
+          "@id": "http://schema.org/name",
+          "@container": "@language"
+        },
         "openingsuren": {
           "@id": "http://schema.org/openingHours",
           "@type": "http://www.w3.org/2001/XMLSchema#string"
@@ -422,6 +426,14 @@
     },
     "Instantie": {
       "@context": {
+        "geldigVan": {
+          "@id": "http://schema.org/availabilityStarts",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "geldigTot": {
+          "@id": "http://schema.org/availabilityEnds",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
         "aangemaaktDoor": {
           "@id": "http://purl.org/pav/createdBy",
           "@type": "@id",
@@ -616,6 +628,14 @@
     },
     "InstantieSnapshot": {
       "@context": {
+        "geldigVan": {
+          "@id": "http://schema.org/availabilityStarts",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "geldigTot": {
+          "@id": "http://schema.org/availabilityEnds",
+          "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
         "aangemaaktDoor": {
           "@id": "http://purl.org/pav/createdBy",
           "@type": "@id",
@@ -838,6 +858,10 @@
         "beschrijving": {
           "@id": "http://purl.org/dc/terms/description",
           "@container": "@language"
+        },
+        "digitaalAanvraagbaar": {
+          "@id": "https://productencatalogus.data.vlaanderen.be/ns/ipdc-lpdc#isDigitallyRequestable",
+          "@type": "http://www.w3.org/2001/XMLSchema#boolean"
         },
         "naam": {
           "@id": "http://purl.org/dc/terms/title",
