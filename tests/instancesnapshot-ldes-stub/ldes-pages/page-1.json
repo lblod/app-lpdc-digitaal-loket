@@ -34,6 +34,8 @@
       "generatedAtTime": "2024-02-28T02:16:39.134Z",
       "startDienstVerlening": "2020-08-26T11:40:20.026205Z",
       "eindeDienstVerlening": "2025-07-12T11:40:20.026205Z",
+      "geldigVan": "2024-01-01T00:00:00Z",
+      "geldigTot": "2028-01-01T00:00:00Z",
       "naam": {
         "en": "Certificate of Belgian nationality",
         "nl-BE-x-informal": "Akte van Belgische nationaliteit"
@@ -101,6 +103,7 @@
       "procedures": [
         {
           "@type": "Procedure",
+          "digitaalAanvraagbaar": true,
           "naam": {
             "en": "Procedure - en - 1",
             "nl-BE-x-informal": "Procedure - nl - 1"
@@ -141,6 +144,7 @@
         },
         {
           "@type": "Procedure",
+          "digitaalAanvraagbaar": false,
           "naam": {
             "en": "Procedure - en - 2",
             "nl-BE-x-informal": "Procedure - nl - 2"
@@ -267,6 +271,9 @@
       "contactgegevens": [
         {
           "@type": "Contactgegevens",
+          "naam": {
+            "nl-BE-x-informal": "Contactpunt 1"
+          },
           "email": "info@gent.be1",
           "telefoonnummer": "04123456781",
           "url": "https://www.gent.be1",
@@ -292,6 +299,9 @@
         },
         {
           "@type": "Contactgegevens",
+          "naam": {
+            "nl-BE-x-informal": "Contactpunt 2"
+          },
           "email": "info@gent.be2",
           "telefoonnummer": "04123456782",
           "url": "https://www.gent.be2",
